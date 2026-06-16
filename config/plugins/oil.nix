@@ -126,7 +126,7 @@
     {
       mode = "n";
       key = "<leader>e";
-      action = ''<cmd>Oil --float<cr>'';
+      action = "<cmd>Oil --float<cr>";
       options = {
         desc = "Open Oil";
       };

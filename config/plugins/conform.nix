@@ -60,7 +60,7 @@
       formatters_by_ft =
         let
           js_common = {
-            __unkeyed-1 = "oxfmt";
+            __unkeyed-1 = "vite_plus";
             __unkeyed-2 = "biome";
             stop_after_first = true;
           };
@@ -71,6 +71,75 @@
           typescript = js_common;
           typescriptreact = js_common;
         };
+      formatters = {
+        vite_plus = {
+          command = "vp";
+          args = [
+            "fmt"
+            "$FILENAME"
+            "--write"
+          ];
+          stdin = false;
+          require_cwd = true;
+          cwd = {
+            __raw =
+              # lua
+              ''
+                function(_, ctx)
+                  return vim.fs.root(ctx.filename, {
+                    "vite.config.ts",
+                    "vite.config.mts",
+                    "vite.config.js",
+                    "vite.config.mjs",
+                  })
+                end
+              '';
+          };
+          condition = {
+            __raw =
+              # lua
+              ''
+                function(_, ctx)
+                  local root = vim.fs.root(ctx.filename, {
+                    "vite.config.ts",
+                    "vite.config.mts",
+                    "vite.config.js",
+                    "vite.config.mjs",
+                  })
+
+                  if root == nil then
+                    return false
+                  end
+
+                  local package_json = root .. "/package.json"
+                  if vim.fn.filereadable(package_json) == 1 then
+                    local ok, lines = pcall(vim.fn.readfile, package_json)
+                    if ok and table.concat(lines, "\n"):find('"vite%-plus"') then
+                      return true
+                    end
+                  end
+
+                  for _, config_file in ipairs({
+                    "vite.config.ts",
+                    "vite.config.mts",
+                    "vite.config.js",
+                    "vite.config.mjs",
+                  }) do
+                    local path = root .. "/" .. config_file
+                    if vim.fn.filereadable(path) == 1 then
+                      local ok, lines = pcall(vim.fn.readfile, path)
+                      if ok and table.concat(lines, "\n"):find("vite%-plus") then
+                        return true
+                      end
+                    end
+                  end
+
+                  return false
+                end
+              '';
+          };
+        };
+      };
     };
   };
 }
