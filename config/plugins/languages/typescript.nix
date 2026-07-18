@@ -132,6 +132,10 @@ in
       typescript
     ];
 
+    typescript = {
+      backend = "tsgo";
+    };
+
     plugins.lsp.servers = {
       biome = {
         enable = true;
