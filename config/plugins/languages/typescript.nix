@@ -19,13 +19,21 @@ let
   '';
 
   tsgoWrapper = pkgs.writeShellScript "tsgo-wrapper" ''
-    LOCAL_TSGO="$PWD/node_modules/.bin/tsgo"
+    SEARCH_DIR="$PWD"
 
-    if [ -x "$LOCAL_TSGO" ]; then
-      exec "$LOCAL_TSGO" "$@"
-    else
-      exec ${lib.getExe pkgs.typescript-go} "$@"
-    fi
+    while [ "$SEARCH_DIR" != "/" ]; do
+      LOCAL_BIN="$SEARCH_DIR/node_modules/.bin"
+
+      if [ -x "$LOCAL_BIN/effect-tsgo" ] && [ -x "$LOCAL_BIN/tsc" ]; then
+        exec "$LOCAL_BIN/tsc" "$@"
+      elif [ -x "$LOCAL_BIN/tsgo" ]; then
+        exec "$LOCAL_BIN/tsgo" "$@"
+      fi
+
+      SEARCH_DIR="$(${lib.getExe' pkgs.coreutils "dirname"} "$SEARCH_DIR")"
+    done
+
+    exec ${lib.getExe pkgs.typescript-go} "$@"
   '';
 in
 {
