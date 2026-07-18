@@ -24,7 +24,7 @@
               command = [ "${lib.getExe pkgs.nixfmt}" ];
             };
             options = {
-              nixvim.expr = "${flakeNixvim}.packages.${pkgs.system}.default.options";
+              nixvim.expr = "${flakeNixvim}.packages.${pkgs.stdenv.hostPlatform.system}.default.options";
             };
           };
       };
