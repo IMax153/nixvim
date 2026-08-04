@@ -2,6 +2,7 @@ let
   jsPatterns = [
     "clsx%(([^)]+)%)"
     "cn%(([^)]+)%)"
+    "^(?:h|ih)\\.Class$"
   ];
 in
 {
@@ -20,6 +21,13 @@ in
   };
 
   plugins.lsp.servers = {
-    tailwindcss.enable = true;
+    tailwindcss = {
+      enable = true;
+      settings = {
+        tailwindCSS = {
+          classFunctions = jsPatterns;
+        };
+      };
+    };
   };
 }
