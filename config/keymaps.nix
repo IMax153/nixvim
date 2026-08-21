@@ -84,8 +84,8 @@ in
         # lua
         ''
           function()
-            if vim.fn.exists(":KittyNavigateDown") ~= 0 and os.getenv("TERM") == "xterm-kitty" then
-              vim.cmd.KittyNavigateDown()
+            if vim.env.HERDR_ENV == "1" then
+              require("herdr-splits").move_cursor_down()
             elseif vim.fn.exists(":NvimTmuxNavigateDown") ~= 0 then
               vim.cmd.NvimTmuxNavigateDown()
             else
@@ -99,8 +99,8 @@ in
         # lua
         ''
           function()
-            if vim.fn.exists(":KittyNavigateUp") ~= 0 and os.getenv("TERM") == "xterm-kitty" then
-              vim.cmd.KittyNavigateUp()
+            if vim.env.HERDR_ENV == "1" then
+              require("herdr-splits").move_cursor_up()
             elseif vim.fn.exists(":NvimTmuxNavigateUp") ~= 0 then
               vim.cmd.NvimTmuxNavigateUp()
             else
@@ -114,8 +114,8 @@ in
         # lua
         ''
           function()
-            if vim.fn.exists(":KittyNavigateLeft") ~= 0 and os.getenv("TERM") == "xterm-kitty" then
-              vim.cmd.KittyNavigateLeft()
+            if vim.env.HERDR_ENV == "1" then
+              require("herdr-splits").move_cursor_left()
             elseif vim.fn.exists(":NvimTmuxNavigateLeft") ~= 0 then
               vim.cmd.NvimTmuxNavigateLeft()
             else
@@ -129,8 +129,8 @@ in
         # lua
         ''
           function()
-            if vim.fn.exists(":KittyNavigateRight") ~= 0 and os.getenv("TERM") == "xterm-kitty" then
-              vim.cmd.KittyNavigateRight()
+            if vim.env.HERDR_ENV == "1" then
+              require("herdr-splits").move_cursor_right()
             elseif vim.fn.exists(":NvimTmuxNavigateRight") ~= 0 then
               vim.cmd.NvimTmuxNavigateRight()
             else
