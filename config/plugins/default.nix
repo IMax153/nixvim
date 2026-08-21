@@ -8,6 +8,7 @@
     ./fugitive.nix
     ./git-worktree.nix
     ./gitsigns.nix
+    ./herdr-splits.nix
     ./lint.nix
     ./lsp.nix
     ./lualine.nix
