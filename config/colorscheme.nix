@@ -6,6 +6,17 @@
         flavour = "macchiato";
         no_bold = true;
         no_italic = true;
+        custom_highlights.__raw = ''
+          function(colors)
+            return {
+              DiagnosticUnderlineError = { sp = colors.red, style = { "undercurl" } },
+              DiagnosticUnderlineWarn = { sp = colors.yellow, style = { "undercurl" } },
+              DiagnosticUnderlineInfo = { sp = colors.sky, style = { "undercurl" } },
+              DiagnosticUnderlineHint = { sp = colors.teal, style = { "undercurl" } },
+              DiagnosticUnderlineOk = { sp = colors.green, style = { "undercurl" } },
+            }
+          end
+        '';
         integrations = {
           blink_cmp = true;
           gitsigns = true;
@@ -13,9 +24,6 @@
             enabled = false;
             scope_color = "sapphire";
             colored_indent_levels = false;
-          };
-          native_lsp = {
-            enabled = true;
           };
           symbols_outline = true;
           telescope = true;
