@@ -84,10 +84,10 @@ in
         # lua
         ''
           function()
-            if vim.env.HERDR_ENV == "1" then
+            if vim.env.HERDR_ENV == "1" and not vim.env.TMUX then
               require("herdr-splits").move_cursor_down()
-            elseif vim.fn.exists(":NvimTmuxNavigateDown") ~= 0 then
-              vim.cmd.NvimTmuxNavigateDown()
+            elseif vim.fn.exists(":TmuxNavigateDown") ~= 0 then
+              vim.cmd.TmuxNavigateDown()
             else
               vim.cmd.wincmd("j")
             end
@@ -99,10 +99,10 @@ in
         # lua
         ''
           function()
-            if vim.env.HERDR_ENV == "1" then
+            if vim.env.HERDR_ENV == "1" and not vim.env.TMUX then
               require("herdr-splits").move_cursor_up()
-            elseif vim.fn.exists(":NvimTmuxNavigateUp") ~= 0 then
-              vim.cmd.NvimTmuxNavigateUp()
+            elseif vim.fn.exists(":TmuxNavigateUp") ~= 0 then
+              vim.cmd.TmuxNavigateUp()
             else
               vim.cmd.wincmd("k")
             end
@@ -114,10 +114,10 @@ in
         # lua
         ''
           function()
-            if vim.env.HERDR_ENV == "1" then
+            if vim.env.HERDR_ENV == "1" and not vim.env.TMUX then
               require("herdr-splits").move_cursor_left()
-            elseif vim.fn.exists(":NvimTmuxNavigateLeft") ~= 0 then
-              vim.cmd.NvimTmuxNavigateLeft()
+            elseif vim.fn.exists(":TmuxNavigateLeft") ~= 0 then
+              vim.cmd.TmuxNavigateLeft()
             else
               vim.cmd.wincmd("h")
             end
@@ -129,10 +129,10 @@ in
         # lua
         ''
           function()
-            if vim.env.HERDR_ENV == "1" then
+            if vim.env.HERDR_ENV == "1" and not vim.env.TMUX then
               require("herdr-splits").move_cursor_right()
-            elseif vim.fn.exists(":NvimTmuxNavigateRight") ~= 0 then
-              vim.cmd.NvimTmuxNavigateRight()
+            elseif vim.fn.exists(":TmuxNavigateRight") ~= 0 then
+              vim.cmd.TmuxNavigateRight()
             else
               vim.cmd.wincmd("l")
             end
@@ -197,7 +197,7 @@ in
     {
       mode = "t";
       key = "<C-h>";
-      action = "<cmd>wincmd h<cr>";
+      action = "<cmd>TmuxNavigateLeft<cr>";
       options = {
         desc = "Move to left window";
       };
@@ -205,7 +205,7 @@ in
     {
       mode = "t";
       key = "<C-l>";
-      action = "<cmd>wincmd l<cr>";
+      action = "<cmd>TmuxNavigateRight<cr>";
       options = {
         desc = "Move to right window";
       };
@@ -213,15 +213,15 @@ in
     {
       mode = "t";
       key = "<C-k>";
-      action = "<cmd>wincmd k<cr>";
+      action = "<cmd>TmuxNavigateUp<cr>";
       options = {
         desc = "Move to top window";
       };
     }
     {
       mode = "t";
-      key = "<C-k>";
-      action = "<cmd>wincmd j<cr>";
+      key = "<C-j>";
+      action = "<cmd>TmuxNavigateDown<cr>";
       options = {
         desc = "Move to bottom window";
       };
