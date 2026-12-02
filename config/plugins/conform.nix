@@ -61,7 +61,8 @@
         let
           js_common = {
             __unkeyed-1 = "vite_plus";
-            __unkeyed-2 = "biome";
+            __unkeyed-2 = "oxfmt";
+            __unkeyed-3 = "biome";
             stop_after_first = true;
           };
         in
@@ -72,6 +73,27 @@
           typescriptreact = js_common;
         };
       formatters = {
+        # Only run oxfmt in projects with an oxfmt config. Conform's default
+        # root markers also include vite.config.*, which vite_plus handles.
+        oxfmt = {
+          require_cwd = true;
+          cwd = {
+            __raw =
+              # lua
+              ''
+                require("conform.util").root_file({
+                  ".oxfmtrc.json",
+                  ".oxfmtrc.jsonc",
+                  "oxfmt.config.ts",
+                })
+              '';
+          };
+        };
+        # Biome is on PATH via the biome LSP; without this it formats every
+        # JS/TS project that has no other formatter using its own defaults.
+        biome = {
+          require_cwd = true;
+        };
         vite_plus = {
           command = "vp";
           args = [
