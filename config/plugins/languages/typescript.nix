@@ -24,7 +24,11 @@ let
     while [ "$SEARCH_DIR" != "/" ]; do
       LOCAL_BIN="$SEARCH_DIR/node_modules/.bin"
 
-      if [ -x "$LOCAL_BIN/effect-tsgo" ] && [ -x "$LOCAL_BIN/tsc" ]; then
+      # Prefer the project's own type checker: tsrs, then the Effect-patched
+      # tsc, then tsgo, then the bundled typescript-go.
+      if [ -x "$LOCAL_BIN/tsrs" ]; then
+        exec "$LOCAL_BIN/tsrs" "$@"
+      elif [ -x "$LOCAL_BIN/effect-tsgo" ] && [ -x "$LOCAL_BIN/tsc" ]; then
         exec "$LOCAL_BIN/tsc" "$@"
       elif [ -x "$LOCAL_BIN/tsgo" ]; then
         exec "$LOCAL_BIN/tsgo" "$@"
@@ -171,11 +175,18 @@ in
       tsgo = {
         enable = true;
         package = pkgs.typescript-go;
-        cmd = [
-          "${tsgoWrapper}"
-          "--lsp"
-          "--stdio"
-        ];
+        # Start the wrapper from the LSP root (not Neovim's cwd) so it finds
+        # the project's node_modules.
+        cmd = null;
+        extraOptions.cmd = lib.nixvim.mkRaw ''
+          function(dispatchers, config)
+            return vim.lsp.rpc.start(
+              { "${tsgoWrapper}", "--lsp", "--stdio" },
+              dispatchers,
+              { cwd = config.root_dir }
+            )
+          end
+        '';
         extraOptions.root_dir = lib.nixvim.mkRaw ''
           function(bufnr, on_dir)
             local root = vim.fs.root(bufnr, {
